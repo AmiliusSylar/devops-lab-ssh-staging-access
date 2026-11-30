@@ -8,8 +8,8 @@
 <text x="48" y="185" font-size="15" fill="#e2e8f0" opacity=".92" font-family="Segoe UI,Helvetica,Arial,sans-serif">You are given a password and a staging server. Replace the password</text>
 <text x="48" y="207" font-size="15" fill="#e2e8f0" opacity=".92" font-family="Segoe UI,Helvetica,Arial,sans-serif">with a key, fix the lockout you will hit, harden the server, transfer</text>
 <text x="48" y="229" font-size="15" fill="#e2e8f0" opacity=".92" font-family="Segoe UI,Helvetica,Arial,sans-serif">a release and reach a private dashboard through a tunnel.</text>
-<rect x="48" y="261" width="105" height="32" rx="16" fill="#ffffff" fill-opacity=".14" stroke="#34d399" stroke-opacity=".7"/><text x="62" y="282" font-size="14" fill="#ffffff" font-family="Segoe UI,Helvetica,Arial,sans-serif">60-75 min</text>
-<rect x="165" y="261" width="114" height="32" rx="16" fill="#ffffff" fill-opacity=".14" stroke="#34d399" stroke-opacity=".7"/><text x="179" y="282" font-size="14" fill="#ffffff" font-family="Segoe UI,Helvetica,Arial,sans-serif">Cost: free</text>
+<rect x="48" y="261" width="79" height="32" rx="16" fill="#ffffff" fill-opacity=".14" stroke="#34d399" stroke-opacity=".7"/><text x="62" y="282" font-size="14" fill="#ffffff" font-family="Segoe UI,Helvetica,Arial,sans-serif">90 min</text>
+<rect x="139" y="261" width="114" height="32" rx="16" fill="#ffffff" fill-opacity=".14" stroke="#34d399" stroke-opacity=".7"/><text x="153" y="282" font-size="14" fill="#ffffff" font-family="Segoe UI,Helvetica,Arial,sans-serif">Cost: free</text>
 <g transform="translate(750,59)">
 <path d="M110 14 L190 44 V104 C190 148 150 176 110 190 C70 176 30 148 30 104 V44 Z" fill="none" stroke="#34d399" stroke-width="8" stroke-linejoin="round"/>
 <path d="M72 104 L100 132 L150 76" fill="none" stroke="#34d399" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="140"><animate attributeName="stroke-dashoffset" values="140;0;0;140" keyTimes="0;.35;.85;1" dur="4s" repeatCount="indefinite"/></path>
