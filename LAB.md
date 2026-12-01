@@ -1,12 +1,14 @@
 # LAB | SSH: Get Into the Staging Server (and Lock the Door)
 
+**In short:** you log in to a practice "staging server" with a password once, replace the password with an SSH key, then lock the server so passwords no longer work, without locking yourself out.
+
+| You start with | You finish with |
+|----------------|-----------------|
+| a server on your own machine (port 2222) that accepts a shared password | key-only login, a hardened SSH configuration, a release file copied over safely, and a green `verify.sh` |
+
 ## The situation
 
-Your mentor opens a terminal next to yours and slides over a sticky note: *"staging, user deploy, password clippy-deploy."*
-
-*"This is how we all started,"* the mentor says. *"A password on a note, for a server that has a release on it. Today you do what every engineer does on day one: get proper access with a **key**, then close the door behind you so nobody else can use a password. I will sit here and ask questions, but you type."*
-
-The session has two acts. In **Act 1** you get in properly: log in once with the password, replace it with an SSH key, and find out why your key is refused (it will be). In **Act 2** you lock the door without locking yourself out, ship the release file, and look at a private dashboard that is deliberately not exposed to the internet.
+On your first day, your mentor gives you access to the staging server the old way: a password on a sticky note. Today you do what every engineer does: get proper access with a **key**, then close the door so nobody can use a password. The session has two acts: in **Act 1** you get in with a key (and find out why it is refused at first); in **Act 2** you lock the door and ship a release.
 
 > **Your mission**
 > - Log in with the password once, then replace it with an **SSH key**
