@@ -3,11 +3,11 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 [ "$(id -u)" -eq 0 ] || { echo "Run with sudo:  sudo ./verify.sh" >&2; exit 1; }
-[ -f /var/lib/clippy-lab/student ] || { echo "Run sudo ./setup.sh first"; exit 1; }
-S=$(cat /var/lib/clippy-lab/student)
+[ -f /var/lib/clippy-ssh/student ] || { echo "Run sudo ./setup.sh first"; exit 1; }
+S=$(cat /var/lib/clippy-ssh/student)
 pass=0; failn=0
 check() { local d="$1"; shift; if "$@" >/dev/null 2>&1; then echo "PASS  $d"; pass=$((pass+1)); else echo "FAIL  $d"; failn=$((failn+1)); fi; }
-cfg() { sshd -T -f /etc/clippy-lab/sshd_config 2>/dev/null | grep -i "^$1 " ; }
+cfg() { sshd -T -f /etc/clippy-ssh/sshd_config 2>/dev/null | grep -i "^$1 " ; }
 as_s() { sudo -u "$S" -H "$@"; }
 
 echo "== Key-based login =="
@@ -30,12 +30,12 @@ check "only deploy may log in (AllowUsers)"                     bash -c "$(decla
 check "X11 forwarding is off"                                   bash -c "$(declare -f cfg); cfg x11forwarding | grep -qi ' no'"
 sleep 1
 check "the RUNNING daemon refuses passwords (you reloaded it)"  bash -c "for i in 1 2 3; do ssh -o BatchMode=yes -o PubkeyAuthentication=no -o PreferredAuthentications=password -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 deploy@127.0.0.1 true 2>&1 | grep -q 'Permission denied (publickey)' && exit 0; sleep 1; done; exit 1"
-check "the config is valid (sshd -t)"                           sshd -t -f /etc/clippy-lab/sshd_config
+check "the config is valid (sshd -t)"                           sshd -t -f /etc/clippy-ssh/sshd_config
 
 echo "== Transfer and tunnel (the tunnel is optional, Part 5: INFO only) =="
 info() { local d="$1"; shift; if "$@" >/dev/null 2>&1; then echo "INFO  yes: $d"; else echo "INFO  not yet: $d"; fi; }
-check "clippy-1.4.0.tar.gz arrived in ~deploy/uploads intact"  bash -c "[ \"\$(sha256sum /home/deploy/uploads/clippy-1.4.0.tar.gz | cut -d' ' -f1)\" = \"\$(cat /var/lib/clippy-lab/release.sha)\" ]"
-info "tunnel.txt contains the dashboard secret"                bash -c "grep -q \"\$(cat /var/lib/clippy-lab/token)\" tunnel.txt"
+check "clippy-1.4.0.tar.gz arrived in ~deploy/uploads intact"  bash -c "[ \"\$(sha256sum /home/deploy/uploads/clippy-1.4.0.tar.gz | cut -d' ' -f1)\" = \"\$(cat /var/lib/clippy-ssh/release.sha)\" ]"
+info "tunnel.txt contains the dashboard secret"                bash -c "grep -q \"\$(cat /var/lib/clippy-ssh/token)\" tunnel.txt"
 
 echo "== Hygiene =="
 check "ssh_config_snippet has Host, HostName, Port 2222, User and IdentityFile" bash -c "f=ssh_config_snippet; grep -qi '^Host clippy-staging' \$f && grep -qi HostName \$f && grep -qi 'Port 2222' \$f && grep -qi 'User deploy' \$f && grep -qi IdentityFile \$f"

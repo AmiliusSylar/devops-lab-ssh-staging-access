@@ -128,7 +128,7 @@ It shows `drwxrwxrwx ... deploy deploy ... /home/deploy/.ssh`: everybody may wri
 **Step 3. Read the server's settings** (from your machine). `sshd -T` prints the settings the server really uses; `grep` keeps only the interesting ones:
 
 ```bash
-sudo sshd -T -f /etc/clippy-lab/sshd_config | grep -Ei 'passwordauth|permitroot|allowusers|x11|kbdinteractive'
+sudo sshd -T -f /etc/clippy-ssh/sshd_config | grep -Ei 'passwordauth|permitroot|allowusers|x11|kbdinteractive'
 ```
 
 You should see:
@@ -251,7 +251,7 @@ The last line logs you in. `exit` again. **Never copy your private key into this
 Now that the key works, turn passwords off. Open the server's configuration:
 
 ```bash
-sudo nano /etc/clippy-lab/sshd_config
+sudo nano /etc/clippy-ssh/sshd_config
 ```
 
 Change these lines (change `yes` to `no` where they exist, and add the lines that are missing at the end):
@@ -269,7 +269,7 @@ AllowUsers deploy
 2. **Test the new config before applying it.** No output means it is valid:
 
 ```bash
-sudo sshd -t -f /etc/clippy-lab/sshd_config
+sudo sshd -t -f /etc/clippy-ssh/sshd_config
 ```
 
 3. **Reload without dropping sessions** (`HUP` asks the server to re-read its config; the PID comes from a file):
@@ -361,7 +361,7 @@ You should see `Clippy internal dashboard. Secret token: dash-...` (your token d
 > | `Connection refused` on port 2222 | the lab server is not running | `sudo ./setup.sh` (it starts over: redo the key steps) |
 > | `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` | you ran `setup.sh` again and the server is "new" | `ssh-keygen -R "[127.0.0.1]:2222"`, then connect again |
 > | `Bad owner or permissions on /home/you/.ssh/config` | your config file is readable by others | `chmod 600 ~/.ssh/config` |
-> | you locked yourself out after Part 3 | the config has a mistake and no session is open | `sudo nano /etc/clippy-lab/sshd_config`, fix it, `sudo sshd -t -f /etc/clippy-lab/sshd_config`, then reload |
+> | you locked yourself out after Part 3 | the config has a mistake and no session is open | `sudo nano /etc/clippy-ssh/sshd_config`, fix it, `sudo sshd -t -f /etc/clippy-ssh/sshd_config`, then reload |
 > | `bind [127.0.0.1]:8000: Address already in use` | an old tunnel is still open | `pkill -f 'ssh -f -N -L 8000'` and try again |
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
@@ -385,7 +385,7 @@ Leftovers keep doors open and pollute the next lab. Removing what you created is
 
 Do this **last**, after `verify.sh` is green and your files are pushed (once you tear down, the lab can no longer be verified).
 
-1. Run `sudo ./teardown.sh`. It stops the lab SSH daemon and the dashboard and removes the `deploy` user and `/etc/clippy-lab`.
+1. Run `sudo ./teardown.sh`. It stops the lab SSH daemon and the dashboard and removes the `deploy` user and `/etc/clippy-ssh`.
 2. Close the tunnel if it is still open: `pkill -f 'ssh -f -N -L 8000'`.
 3. Remove the `Host clippy-staging` block from **your own** `~/.ssh/config`: open it with `nano ~/.ssh/config`, delete the five lines of that block, save with `Ctrl+O`, `Enter`, `Ctrl+X`. Then run `ssh-keygen -R "[127.0.0.1]:2222"` to forget the lab server's host key. (Your key pair itself is yours to keep.)
 

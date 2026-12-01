@@ -14,9 +14,9 @@ no_listener() { ! ss -ltn 2>/dev/null | grep -qE ":$1\\b"; }
 S="${SUDO_USER:-}"
 check "user deploy is gone" no_user deploy
 check "the lab SSH daemon is not running (port 2222 free)" no_listener 2222
-check "the private dashboard is stopped" no_proc 'clippy-lab/dashboard.py'
-check "/etc/clippy-lab is gone" no_path /etc/clippy-lab
-check "/var/lib/clippy-lab is gone" no_path /var/lib/clippy-lab
+check "the private dashboard is stopped" no_proc 'clippy-ssh/dashboard.py'
+check "/etc/clippy-ssh is gone" no_path /etc/clippy-ssh
+check "/var/lib/clippy-ssh is gone" no_path /var/lib/clippy-ssh
 check "your ~/.ssh/config no longer has the clippy-staging block" bash -c "! grep -qi 'clippy-staging' /home/$S/.ssh/config 2>/dev/null"
 check "your known_hosts no longer lists [127.0.0.1]:2222" bash -c "! grep -q '\\[127.0.0.1\\]:2222' /home/$S/.ssh/known_hosts 2>/dev/null"
 check "no tunnel to the lab dashboard is left open (port 8000)" no_listener 8000

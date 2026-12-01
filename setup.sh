@@ -8,9 +8,9 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq && apt-get install -y -qq openssh-server openssh-client python3 rsync >/dev/null
 ./teardown.sh >/dev/null 2>&1 || true
 
-mkdir -p /etc/clippy-lab /run/sshd /var/lib/clippy-lab
+mkdir -p /etc/clippy-ssh /run/sshd /var/lib/clippy-ssh
 ssh-keygen -A >/dev/null
-cat > /etc/clippy-lab/sshd_config <<'C'
+cat > /etc/clippy-ssh/sshd_config <<'C'
 # Staging server SSH daemon (second instance, port 2222)
 Port 2222
 ListenAddress 127.0.0.1
@@ -37,10 +37,10 @@ chmod 600 /home/deploy/.ssh/authorized_keys
 
 # a private dashboard that is not meant to be reachable from outside
 tok="dash-$(head -c 6 /dev/urandom | od -An -tx1 | tr -d ' \n')"
-echo "$tok" > /var/lib/clippy-lab/token; chmod 644 /var/lib/clippy-lab/token
-cat > /var/lib/clippy-lab/dashboard.py <<'P'
+echo "$tok" > /var/lib/clippy-ssh/token; chmod 644 /var/lib/clippy-ssh/token
+cat > /var/lib/clippy-ssh/dashboard.py <<'P'
 import http.server, socketserver
-tok = open("/var/lib/clippy-lab/token").read().strip()
+tok = open("/var/lib/clippy-ssh/token").read().strip()
 class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         b = f"Clippy internal dashboard. Secret token: {tok}\n".encode()
@@ -49,12 +49,12 @@ class H(http.server.BaseHTTPRequestHandler):
 socketserver.TCPServer.allow_reuse_address = True
 http.server.HTTPServer(("127.0.0.2", 9000), H).serve_forever()
 P
-setsid nohup sudo -u deploy python3 /var/lib/clippy-lab/dashboard.py >/dev/null 2>&1 &
+setsid nohup sudo -u deploy python3 /var/lib/clippy-ssh/dashboard.py >/dev/null 2>&1 &
 # a release to transfer, owned by the student
 mkdir -p "$PWD/release"; head -c 300000 /dev/urandom > release/clippy-1.4.0.tar.gz
-chown -R "$SUDO_USER" release; sha256sum release/clippy-1.4.0.tar.gz | cut -d' ' -f1 > /var/lib/clippy-lab/release.sha
-echo "$SUDO_USER" > /var/lib/clippy-lab/student
-/usr/sbin/sshd -f /etc/clippy-lab/sshd_config -E /var/log/clippy-sshd.log
+chown -R "$SUDO_USER" release; sha256sum release/clippy-1.4.0.tar.gz | cut -d' ' -f1 > /var/lib/clippy-ssh/release.sha
+echo "$SUDO_USER" > /var/lib/clippy-ssh/student
+/usr/sbin/sshd -f /etc/clippy-ssh/sshd_config -E /var/log/clippy-sshd.log
 sleep 1
 echo "Staging server is up on 127.0.0.1 port 2222. User: deploy   Password: clippy-deploy"
 echo "Server log: sudo tail -f /var/log/clippy-sshd.log"
