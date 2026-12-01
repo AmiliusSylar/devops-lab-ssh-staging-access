@@ -368,7 +368,7 @@ You should see `Clippy internal dashboard. Secret token: dash-...` (your token d
 
 ## Part 6 - Prove it
 
-<p align="center"><img src="assets/gifs/verify.gif?v=35e2bb06" width="640" alt="Terminal recording: verify.sh ending with ALL CHECKS PASSED"></p>
+<p align="center"><img src="assets/gifs/verify.gif?v=d2af806d" width="640" alt="Terminal recording: verify.sh ending with ALL CHECKS PASSED"></p>
 
 ```bash
 sudo ./verify.sh
