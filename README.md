@@ -2,7 +2,7 @@
 
 | | |
 |-|-|
-| **Time** | 90 min |
+| **Time** | 75 min |
 | **Cost** | free |
 | **You need** | Your Ubuntu environment (WSL or OrbStack machine) with sudo |
 
@@ -40,7 +40,7 @@ On your first day, your mentor gives you access to the staging server the old wa
 > - **Transfer** a release and prove it arrived intact
 > - Reach a private service through an **SSH tunnel**
 
-**Time:** 90 min | **Cost:** free | **You need:** your Ubuntu environment (WSL or OrbStack machine) with `sudo`. The "server" is a second SSH daemon on port 2222 of your own machine, `sudo ./teardown.sh` removes it.
+**Time:** 75 min | **Cost:** free | **You need:** your Ubuntu environment (WSL or OrbStack machine) with `sudo`. The "server" is a second SSH daemon on port 2222 of your own machine, `sudo ./teardown.sh` removes it.
 
 > [!NOTE]
 > **New to SSH?** Every step below gives you the command, what you should see and what it means. The one thing to keep in mind all along: **look at your prompt**. It tells you on which machine your next command will run.
